@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D.R.E.A.M.S. Radio</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #090610;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.player {
+  max-width: 480px;
+  margin: auto;
+  padding: 25px;
+  border: 2px solid #b68a32;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#21102f,#08060d);
+  box-shadow: 0 0 22px #a000ff;
+}
+
+h1 {
+  color: #e6bd65;
+  text-shadow: 0 0 12px #a000ff;
+  letter-spacing: 3px;
+}
+
+.live {
+  color: #ff4b70;
+  font-weight: bold;
+  margin: 15px;
+}
+
+.artwork {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #d5a743;
+  background: #160d20;
+}
+
+.track {
+  color: #f0ce78;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  background: linear-gradient(135deg,#a000ff,#4b087d);
+  color: white;
+  border: 1px solid #e4bd60;
+  border-radius: 30px;
+  padding: 13px 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { box-shadow: 0 0 15px #bc39ff; }
+
+audio { width: 100%; margin-top: 15px; }
+
+.small {
+  color: #b99acb;
+  font-size: 12px;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="player">
+  <h1>D.R.E.A.M.S.</h1>
+  <p style="color:#d5b66d">ENTERTAINMENT RADIO</p>
+
+  <div class="live">● LIVE RADIO</div>
+
+  <img id="art" class="artwork" alt="Album artwork">
+
+  <div class="track">
+    <strong id="song">Connecting to station...</strong>
+    <p id="status">Loading station information</p>
+  </div>
+
+  <audio id="radio" controls preload="none">
+    <source src="https://my.idjstream.com:9652/stream"
+            type="audio/mpeg">
+  </audio>
+
+  <p id="listeners">Listeners: --</p>
+
+  <div class="small">
+    D.R.E.A.M.S. — DA REALEST EARN AND MOVE SILENT
+  </div>
+</div>
+
+<script>
+const API =
+"https://my.idjstream.com/cp/get_info.php?p=9652";
+
+const radio = document.getElementById("radio");
+
+async function updateStation() {
+  try {
+    const response = await fetch(API, {cache:"no-store"});
+    if (!response.ok) throw new Error("API unavailable");
+
+    const data = await response.json();
+
+    document.getElementById("song").textContent =
+      data.title || "D.R.E.A.M.S. Radio";
+
+    document.getElementById("status").textContent =
+      "Now playing on D.R.E.A.M.S. Radio";
+
+    document.getElementById("listeners").textContent =
+      "Listeners: " + (data.listeners ?? "--");
+
+    if (data.art) {
+      document.getElementById("art").src = data.art;
+    }
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Station information temporarily unavailable";
+  }
+}
+
+updateStation();
+setInterval(updateStation, 10000);
+</script>
+</body>
+</html>
