@@ -3,123 +3,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D.R.E.A.M.S. Radio</title>
-<style>
-* { box-sizing: border-box; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.R.E.A.M.S. On The Go</title>
 
-body {
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  padding: 25px;
+  padding: 0;
+  overflow: hidden;
   background: #090610;
-  color: #fff;
+  color: #ffffff;
   font-family: Arial, sans-serif;
-  text-align: center;
 }
 
 .player {
-  max-width: 480px;
-  margin: auto;
-  padding: 25px;
-  border: 2px solid #b68a32;
-  border-radius: 18px;
-  background: linear-gradient(145deg,#21102f,#08060d);
-  box-shadow: 0 0 22px #a000ff;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: 35% 65%;
+  grid-template-rows: 1fr auto;
+  gap: 5px;
+  align-items: center;
+  background: linear-gradient(135deg, #160b20, #08060d);
+  border: 1px solid #bd9140;
+  box-shadow: inset 0 0 12px #8500c9;
 }
 
-h1 {
-  color: #e6bd65;
-  text-shadow: 0 0 12px #a000ff;
-  letter-spacing: 3px;
+.art-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.artwork {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid #d5a743;
+  background: #21102f;
+}
+
+.details {
+  min-width: 0;
+  text-align: left;
+  padding: 2px 5px;
 }
 
 .live {
   color: #ff4b70;
+  font-size: clamp(8px, 3.5vw, 13px);
   font-weight: bold;
-  margin: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
 }
 
-.artwork {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 2px solid #d5a743;
-  background: #160d20;
+.station {
+  color: #d9b45d;
+  font-size: clamp(7px, 3vw, 11px);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
 }
 
-.track {
-  color: #f0ce78;
-  margin: 18px 0;
+.song {
+  color: #ffffff;
+  font-size: clamp(10px, 4.2vw, 15px);
+  font-weight: bold;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-button {
-  background: linear-gradient(135deg,#a000ff,#4b087d);
-  color: white;
+.artist {
+  color: #c8a9df;
+  font-size: clamp(8px, 3.2vw, 11px);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.listeners {
+  color: #d5b66d;
+  font-size: clamp(8px, 3vw, 11px);
+  margin-top: 7px;
+}
+
+.controls {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 5px;
+  border-top: 1px solid #6e3b88;
+}
+
+.play {
+  flex: 0 0 auto;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
   border: 1px solid #e4bd60;
-  border-radius: 30px;
-  padding: 13px 30px;
-  font-size: 16px;
+  background: linear-gradient(135deg, #a000ff, #4b087d);
+  color: white;
+  font-size: 13px;
   cursor: pointer;
 }
 
-button:hover { box-shadow: 0 0 15px #bc39ff; }
-
-audio { width: 100%; margin-top: 15px; }
-
-.small {
-  color: #b99acb;
-  font-size: 12px;
-  margin-top: 18px;
+.volume-label {
+  color: #d5b66d;
+  font-size: 9px;
+  white-space: nowrap;
 }
+
+#volume {
+  width: 100%;
+  min-width: 0;
+  accent-color: #bd55ff;
+}
+
 </style>
 </head>
 
 <body>
+
 <div class="player">
-  <h1>D.R.E.A.M.S.</h1>
-  <p style="color:#d5b66d">ENTERTAINMENT RADIO</p>
 
-  <div class="live">● LIVE RADIO</div>
-
-  <img id="art" class="artwork" alt="Album artwork">
-
-  <div class="track">
-    <strong id="song">Connecting to station...</strong>
-    <p id="status">Loading station information</p>
+  <div class="art-area">
+    <img id="art" class="artwork" alt="Album artwork">
   </div>
 
-  <audio id="radio" controls preload="none">
-    <source src="https://my.idjstream.com:9652/stream"
-            type="audio/mpeg">
-  </audio>
+  <div class="details">
+    <div class="live">● LIVE</div>
+    <div class="station">D.R.E.A.M.S. RADIO</div>
 
-  <p id="listeners">Listeners: --</p>
+    <div id="song" class="song">Connecting...</div>
+    <div id="artist" class="artist"></div>
 
-  <div class="small">
-    D.R.E.A.M.S. — DA REALEST EARN AND MOVE SILENT
+    <div id="listeners" class="listeners">
+      Listeners: --
+    </div>
   </div>
+
+  <div class="controls">
+    <button id="playButton" class="play" type="button">▶</button>
+    <span class="volume-label">VOL</span>
+    <input id="volume" type="range"
+           min="0" max="1" step="0.01" value="0.8">
+  </div>
+
 </div>
 
+<audio id="radio" preload="none">
+  <source src="https://my.idjstream.com:9652/stream"
+          type="audio/mpeg">
+</audio>
+
 <script>
-const API =
-"https://my.idjstream.com/cp/get_info.php?p=9652";
+const API = "https://my.idjstream.com/cp/get_info.php?p=9652";
 
 const radio = document.getElementById("radio");
+const playButton = document.getElementById("playButton");
+const volume = document.getElementById("volume");
+
+radio.volume = 0.8;
+
+playButton.addEventListener("click", async () => {
+  if (radio.paused) {
+    try {
+      await radio.play();
+      playButton.textContent = "Ⅱ";
+    } catch (error) {
+      playButton.textContent = "▶";
+    }
+  } else {
+    radio.pause();
+    playButton.textContent = "▶";
+  }
+});
+
+radio.addEventListener("play", () => {
+  playButton.textContent = "Ⅱ";
+});
+
+radio.addEventListener("pause", () => {
+  playButton.textContent = "▶";
+});
+
+volume.addEventListener("input", () => {
+  radio.volume = Number(volume.value);
+});
 
 async function updateStation() {
   try {
-    const response = await fetch(API, {cache:"no-store"});
-    if (!response.ok) throw new Error("API unavailable");
+    const response = await fetch(API, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Station information unavailable");
+    }
 
     const data = await response.json();
 
     document.getElementById("song").textContent =
       data.title || "D.R.E.A.M.S. Radio";
 
-    document.getElementById("status").textContent =
-      "Now playing on D.R.E.A.M.S. Radio";
+    const artist = document.getElementById("artist");
+    artist.textContent = data.artist || "";
+    artist.style.display = data.artist ? "block" : "none";
 
     document.getElementById("listeners").textContent =
       "Listeners: " + (data.listeners ?? "--");
@@ -127,14 +225,21 @@ async function updateStation() {
     if (data.art) {
       document.getElementById("art").src = data.art;
     }
+
   } catch (error) {
-    document.getElementById("status").textContent =
-      "Station information temporarily unavailable";
+    document.getElementById("song").textContent =
+      "D.R.E.A.M.S. Radio";
+
+    document.getElementById("artist").textContent = "";
+
+    document.getElementById("listeners").textContent =
+      "Station info reconnecting...";
   }
 }
 
 updateStation();
 setInterval(updateStation, 10000);
 </script>
+
 </body>
 </html>
