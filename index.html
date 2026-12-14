@@ -245,64 +245,6 @@ async function updateStation() {
 updateStation();
 setInterval(updateStation, 10000);
 
-// D.R.E.A.M.S. HUD command connection
-const DREAMS_BRIDGE =
-  "https://dreams-radio-bridge.dreathedream88.workers.dev";
-
-const DREAMS_CLIENT =
-  new URLSearchParams(window.location.search).get("client") ||
-  "dreams-hud-main";
-let lastCommandTime = 0;
-
-async function checkDreamsCommands() {
-  try {
-    const response = await fetch(
-      DREAMS_BRIDGE + "/command?client=" +
-      encodeURIComponent(DREAMS_CLIENT),
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) return;
-
-    const result = await response.json();
-    const command = result.command;
-
-    if (!command || command.time <= lastCommandTime) return;
-
-    lastCommandTime = command.time;
-
-    if (command.action === "play") {
-  radio.play()
-    .then(() => {
-      playButton.textContent = "Ⅱ";
-      console.log("DREAMS AUDIO STARTED");
-    })
-    .catch((error) => {
-      console.log("DREAMS PLAY ERROR:", error);
-    });
-}
-
-    if (command.action === "pause") {
-      radio.pause();
-      playButton.textContent = "▶";
-    }
-
-    if (command.action === "volume") {
-      const newVolume = Math.max(
-        0,
-        Math.min(1, Number(command.value))
-      );
-
-      radio.volume = newVolume;
-      volume.value = newVolume;
-    }
-
-  } catch (error) {
-    console.log("D.R.E.A.M.S. command connection waiting.");
-  }
-}
-
-setInterval(checkDreamsCommands, 1500);
 </script>
 </body>
 </html>
