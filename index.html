@@ -7,9 +7,7 @@
 <title>D.R.E.A.M.S. On The Go</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   width: 100%;
@@ -18,7 +16,7 @@ html, body {
   padding: 0;
   overflow: hidden;
   background: #090610;
-  color: #fff;
+  color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -30,7 +28,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 9px;
   text-align: center;
   background: linear-gradient(145deg, #190b24, #08060d 65%);
   border: 1px solid #bd9140;
@@ -39,21 +37,21 @@ html, body {
 
 .live {
   color: #ff426c;
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 900;
-  letter-spacing: 3px;
-  padding: 2px 0;
-  text-shadow: 0 0 8px #ff1760;
+  letter-spacing: 4px;
+  padding: 3px 0;
+  text-shadow: 0 0 9px #ff1760;
 }
 
 .live-dot {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   background: #ff426c;
   border-radius: 50%;
-  margin-right: 6px;
-  box-shadow: 0 0 9px #ff426c;
+  margin-right: 7px;
+  box-shadow: 0 0 10px #ff426c;
 }
 
 .artwork {
@@ -72,41 +70,41 @@ html, body {
 .details {
   width: 100%;
   min-width: 0;
-  padding: 2px 5px;
+  padding: 3px 4px;
 }
 
 .station {
   color: #d9b45d;
-  font-size: 16px;
+  font-size: 21px;
   font-weight: bold;
   letter-spacing: 2px;
-  margin-bottom: 5px;
-  text-shadow: 0 0 5px #8a5b19;
+  margin-bottom: 7px;
+  text-shadow: 0 0 6px #8a5b19;
 }
 
 .song {
-  color: #fff;
-  font-size: 25px;
+  color: #ffffff;
+  font-size: 32px;
   font-weight: 900;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  margin-top: 3px;
-  text-shadow: 0 0 5px #ffffff55;
+  margin-top: 5px;
+  text-shadow: 0 0 7px #a64dff;
 }
 
 .artist {
   color: #d3a9ec;
-  font-size: 19px;
+  font-size: 23px;
   font-weight: bold;
-  margin-top: 4px;
+  margin-top: 5px;
   overflow-wrap: anywhere;
 }
 
 .listeners {
   color: #e4c77e;
-  font-size: 17px;
+  font-size: 21px;
   font-weight: bold;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .controls {
@@ -147,58 +145,37 @@ html, body {
 </head>
 
 <body>
-
 <div class="player">
 
   <div class="live">
     <span class="live-dot"></span>LIVE
   </div>
 
-  <img
-    id="art"
-    class="artwork"
-    alt="Now playing artwork"
-  >
+  <img id="art" class="artwork" alt="Now playing artwork">
 
   <div class="details">
     <div class="station">D.R.E.A.M.S. RADIO</div>
-
-    <div id="song" class="song">
-      Connecting to D.R.E.A.M.S. Radio...
-    </div>
-
+    <div id="song" class="song">Connecting...</div>
     <div id="artist" class="artist"></div>
-
-    <div id="listeners" class="listeners">
-      Listeners: --
-    </div>
+    <div id="listeners" class="listeners">Listeners: --</div>
   </div>
 
   <div class="controls">
     <button id="playButton" class="play" type="button">▶</button>
     <span class="volume-label">VOL</span>
-    <input
-      id="volume"
-      type="range"
-      min="0"
-      max="1"
-      step="0.01"
-      value="0.8"
-    >
+    <input id="volume" type="range" min="0" max="1"
+           step="0.01" value="0.8">
   </div>
 
 </div>
 
 <audio id="radio" preload="none">
-  <source
-    src="https://my.idjstream.com:9652/stream"
-    type="audio/mpeg"
-  >
+  <source src="https://my.idjstream.com:9652/stream"
+          type="audio/mpeg">
 </audio>
 
 <script>
-const API =
-  "https://my.idjstream.com/cp/get_info.php?p=9652";
+const API = "https://my.idjstream.com/cp/get_info.php?p=9652";
 
 const radio = document.getElementById("radio");
 const playButton = document.getElementById("playButton");
@@ -234,13 +211,9 @@ volume.addEventListener("input", () => {
 
 async function updateStation() {
   try {
-    const response = await fetch(API, {
-      cache: "no-store"
-    });
+    const response = await fetch(API, { cache: "no-store" });
 
-    if (!response.ok) {
-      throw new Error("Station information unavailable");
-    }
+    if (!response.ok) throw new Error("API unavailable");
 
     const data = await response.json();
 
@@ -248,10 +221,8 @@ async function updateStation() {
       data.title || "D.R.E.A.M.S. Radio";
 
     const artist = document.getElementById("artist");
-
     artist.textContent = data.artist || "";
-    artist.style.display =
-      data.artist ? "block" : "none";
+    artist.style.display = data.artist ? "block" : "none";
 
     document.getElementById("listeners").textContent =
       "Listeners: " + (data.listeners ?? "--");
@@ -265,9 +236,7 @@ async function updateStation() {
   } catch (error) {
     document.getElementById("song").textContent =
       "D.R.E.A.M.S. Radio";
-
     document.getElementById("artist").textContent = "";
-
     document.getElementById("listeners").textContent =
       "Station information reconnecting...";
   }
@@ -276,6 +245,5 @@ async function updateStation() {
 updateStation();
 setInterval(updateStation, 10000);
 </script>
-
 </body>
 </html>
