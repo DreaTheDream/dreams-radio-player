@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>D.R.E.A.M.S. On The Go</title>
 
 <style>
@@ -18,8 +18,8 @@ html, body {
   padding: 0;
   overflow: hidden;
   background: #090610;
-  color: white;
-  font-family: Arial, sans-serif;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .player {
@@ -30,65 +30,76 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(145deg, #170922, #08060d);
-  border: 1px solid #bd9140;
-  box-shadow: inset 0 0 12px #8500c9;
   text-align: center;
+  background: linear-gradient(145deg, #190b24, #08060d 65%);
+  border: 1px solid #bd9140;
+  box-shadow: inset 0 0 14px #8500c9;
 }
 
 .live {
   color: #ff426c;
-  font-size: clamp(8px, 3vw, 12px);
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
-  padding-top: 2px;
+  padding: 3px 0;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #ff426c;
+  border-radius: 50%;
+  margin-right: 5px;
+  box-shadow: 0 0 7px #ff426c;
 }
 
 .artwork {
   display: block;
-  width: min(38%, 48%);
-  max-height: 44%;
+  width: 68%;
+  max-width: 100%;
+  max-height: 52%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid #d5a743;
-  border-radius: 6px;
-  box-shadow: 0 0 8px #7900bb;
+  border-radius: 7px;
+  box-shadow: 0 0 10px #7900bb;
   background: #21102f;
 }
 
 .details {
   width: 100%;
   min-width: 0;
-  padding: 0 4px;
+  padding: 3px 5px;
 }
 
 .station {
   color: #d9b45d;
-  font-size: clamp(7px, 2.8vw, 10px);
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
 }
 
 .song {
-  color: #ffffff;
-  font-size: clamp(10px, 4vw, 15px);
+  color: #fff;
+  font-size: 18px;
   font-weight: bold;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  margin-top: 3px;
+  margin-top: 5px;
 }
 
 .artist {
   color: #d3a9ec;
-  font-size: clamp(8px, 3vw, 11px);
-  margin-top: 2px;
+  font-size: 14px;
+  margin-top: 3px;
   overflow-wrap: anywhere;
 }
 
 .listeners {
   color: #d5b66d;
-  font-size: clamp(8px, 2.8vw, 10px);
-  margin-top: 4px;
+  font-size: 12px;
+  margin-top: 5px;
 }
 
 .controls {
@@ -96,30 +107,31 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 4px 2px;
+  gap: 9px;
+  padding: 5px 3px;
   border-top: 1px solid #713d8b;
 }
 
 .play {
-  width: 27px;
-  height: 27px;
+  width: 29px;
+  height: 29px;
   flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid #e4bd60;
   background: linear-gradient(135deg, #a000ff, #4b087d);
   color: white;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .volume-label {
   color: #d5b66d;
-  font-size: 9px;
+  font-size: 10px;
+  font-weight: bold;
 }
 
 #volume {
-  width: 35%;
+  width: 38%;
   min-width: 35px;
   accent-color: #bd55ff;
 }
@@ -130,33 +142,59 @@ html, body {
 
 <div class="player">
 
-  <div class="live">● LIVE</div>
+  <div class="live">
+    <span class="live-dot"></span>LIVE
+  </div>
 
-  <img id="art" class="artwork" alt="Album artwork">
+  <img
+    id="art"
+    class="artwork"
+    alt="Now playing artwork"
+  >
 
   <div class="details">
     <div class="station">D.R.E.A.M.S. RADIO</div>
-    <div id="song" class="song">Connecting...</div>
+
+    <div id="song" class="song">
+      Connecting to D.R.E.A.M.S. Radio...
+    </div>
+
     <div id="artist" class="artist"></div>
-    <div id="listeners" class="listeners">Listeners: --</div>
+
+    <div id="listeners" class="listeners">
+      Listeners: --
+    </div>
   </div>
 
   <div class="controls">
-    <button id="playButton" class="play" type="button">▶</button>
+    <button id="playButton" class="play" type="button">
+      ▶
+    </button>
+
     <span class="volume-label">VOL</span>
-    <input id="volume" type="range"
-           min="0" max="1" step="0.01" value="0.8">
+
+    <input
+      id="volume"
+      type="range"
+      min="0"
+      max="1"
+      step="0.01"
+      value="0.8"
+    >
   </div>
 
 </div>
 
 <audio id="radio" preload="none">
-  <source src="https://my.idjstream.com:9652/stream"
-          type="audio/mpeg">
+  <source
+    src="https://my.idjstream.com:9652/stream"
+    type="audio/mpeg"
+  >
 </audio>
 
 <script>
-const API = "https://my.idjstream.com/cp/get_info.php?p=9652";
+const API =
+  "https://my.idjstream.com/cp/get_info.php?p=9652";
 
 const radio = document.getElementById("radio");
 const playButton = document.getElementById("playButton");
@@ -192,9 +230,13 @@ volume.addEventListener("input", () => {
 
 async function updateStation() {
   try {
-    const response = await fetch(API, { cache: "no-store" });
+    const response = await fetch(API, {
+      cache: "no-store"
+    });
 
-    if (!response.ok) throw new Error("API unavailable");
+    if (!response.ok) {
+      throw new Error("Station information unavailable");
+    }
 
     const data = await response.json();
 
@@ -202,27 +244,34 @@ async function updateStation() {
       data.title || "D.R.E.A.M.S. Radio";
 
     const artist = document.getElementById("artist");
+
     artist.textContent = data.artist || "";
-    artist.style.display = data.artist ? "block" : "none";
+    artist.style.display =
+      data.artist ? "block" : "none";
 
     document.getElementById("listeners").textContent =
       "Listeners: " + (data.listeners ?? "--");
 
-    const art = document.getElementById("art");
+    const artwork = document.getElementById("art");
 
-    if (data.art && art.src !== data.art) {
-      art.src = data.art;
+    if (data.art && artwork.src !== data.art) {
+      artwork.src = data.art;
     }
 
   } catch (error) {
     document.getElementById("song").textContent =
       "D.R.E.A.M.S. Radio";
+
+    document.getElementById("artist").textContent = "";
+
     document.getElementById("listeners").textContent =
-      "Station info reconnecting...";
+      "Station information reconnecting...";
   }
 }
 
 updateStation();
+
+// Refresh metadata every 10 seconds.
 setInterval(updateStation, 10000);
 </script>
 
