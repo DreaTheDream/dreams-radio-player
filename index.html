@@ -272,9 +272,15 @@ async function checkDreamsCommands() {
     lastCommandTime = command.time;
 
     if (command.action === "play") {
-      await radio.play();
+  radio.play()
+    .then(() => {
       playButton.textContent = "Ⅱ";
-    }
+      console.log("DREAMS AUDIO STARTED");
+    })
+    .catch((error) => {
+      console.log("DREAMS PLAY ERROR:", error);
+    });
+}
 
     if (command.action === "pause") {
       radio.pause();
