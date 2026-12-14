@@ -249,7 +249,9 @@ setInterval(updateStation, 10000);
 const DREAMS_BRIDGE =
   "https://dreams-radio-bridge.dreathedream88.workers.dev";
 
-const DREAMS_CLIENT = "dreams-hud-main";
+const DREAMS_CLIENT =
+  new URLSearchParams(window.location.search).get("client") ||
+  "dreams-hud-main";
 let lastCommandTime = 0;
 
 async function checkDreamsCommands() {
