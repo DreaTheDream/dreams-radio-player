@@ -25,11 +25,12 @@ html, body {
 .player {
   width: 100%;
   height: 100%;
-  padding: 5px;
+  padding: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 7px;
   text-align: center;
   background: linear-gradient(145deg, #190b24, #08060d 65%);
   border: 1px solid #bd9140;
@@ -38,20 +39,21 @@ html, body {
 
 .live {
   color: #ff426c;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  padding: 3px 0;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 2px 0;
+  text-shadow: 0 0 8px #ff1760;
 }
 
 .live-dot {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   background: #ff426c;
   border-radius: 50%;
-  margin-right: 5px;
-  box-shadow: 0 0 7px #ff426c;
+  margin-right: 6px;
+  box-shadow: 0 0 9px #ff426c;
 }
 
 .artwork {
@@ -70,36 +72,41 @@ html, body {
 .details {
   width: 100%;
   min-width: 0;
-  padding: 3px 5px;
+  padding: 2px 5px;
 }
 
 .station {
   color: #d9b45d;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+  text-shadow: 0 0 5px #8a5b19;
 }
 
 .song {
   color: #fff;
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 25px;
+  font-weight: 900;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  margin-top: 5px;
+  margin-top: 3px;
+  text-shadow: 0 0 5px #ffffff55;
 }
 
 .artist {
   color: #d3a9ec;
-  font-size: 14px;
-  margin-top: 3px;
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 4px;
   overflow-wrap: anywhere;
 }
 
 .listeners {
-  color: #d5b66d;
-  font-size: 12px;
-  margin-top: 5px;
+  color: #e4c77e;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 6px;
 }
 
 .controls {
@@ -109,6 +116,7 @@ html, body {
   justify-content: center;
   gap: 9px;
   padding: 5px 3px;
+  margin-top: auto;
   border-top: 1px solid #713d8b;
 }
 
@@ -167,12 +175,8 @@ html, body {
   </div>
 
   <div class="controls">
-    <button id="playButton" class="play" type="button">
-      ▶
-    </button>
-
+    <button id="playButton" class="play" type="button">▶</button>
     <span class="volume-label">VOL</span>
-
     <input
       id="volume"
       type="range"
@@ -270,8 +274,6 @@ async function updateStation() {
 }
 
 updateStation();
-
-// Refresh metadata every 10 seconds.
 setInterval(updateStation, 10000);
 </script>
 
