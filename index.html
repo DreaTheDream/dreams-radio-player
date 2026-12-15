@@ -298,7 +298,18 @@ function showSection(section) {
         title.textContent = sections[section].title;
         content.textContent = sections[section].content;
     }
+function handleHUDCommand() {
+    const params = new URLSearchParams(window.location.search);
+    const section = params.get("section");
+
+    if (section === "home" || !section) {
+        showHome();
+    } else {
+        showSection(section);
+    }
 }
+
+handleHUDCommand();
 
 function showHome() {
     document.getElementById("navScreen").style.display = "none";
