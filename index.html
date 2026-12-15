@@ -145,7 +145,8 @@ html, body {
 </head>
 
 <body>
-<div class="player">
+<div id="radioScreen">
+  <div class="player">
 
   <div class="live">
     <span class="live-dot"></span>LIVE
@@ -173,8 +174,24 @@ html, body {
   <source src="https://my.idjstream.com:9652/stream"
           type="audio/mpeg">
 </audio>
+</div>
+<div id="navScreen" style="display:none; width:100%; height:100%; background:#090610; color:#e5bd63; text-align:center; padding:15px; box-sizing:border-box; font-family:Arial,sans-serif;">
 
-<script>
+  <h2 style="color:#e5bd63;">D.R.E.A.M.S. ENTERTAINMENT</h2>
+
+  <h3 id="sectionTitle">Welcome</h3>
+
+  <div id="sectionContent">
+    Select a section to explore.
+  </div>
+
+  <button onclick="showHome();"
+  style="margin-top:20px; padding:12px 28px; background:#21172d; color:#e5bd63; border:1px solid #e5bd63; border-radius:10px; font-weight:bold;">
+    🏠 HOME
+  </button>
+
+</div>
+  <script>
 const API = "https://my.idjstream.com/cp/get_info.php?p=9652";
 
 const radio = document.getElementById("radio");
@@ -245,6 +262,42 @@ async function updateStation() {
 updateStation();
 setInterval(updateStation, 10000);
 
+function showSection(section) {
+    document.getElementById("radioScreen").style.display = "none";
+    document.getElementById("navScreen").style.display = "block";
+
+    const title = document.getElementById("sectionTitle");
+    const content = document.getElementById("sectionContent");
+
+    const sections = {
+        events: {
+            title: "UPCOMING EVENTS",
+            content: "D.R.E.A.M.S. Entertainment Events"
+        },
+        djs: {
+            title: "DJ DIRECTORY",
+            content: "Meet the DJs of D.R.E.A.M.S. Entertainment."
+        },
+        teleport: {
+            title: "TELEPORT",
+            content: "Choose your destination."
+        },
+        information: {
+            title: "INFORMATION",
+            content: "Welcome to D.R.E.A.M.S. On The Go!"
+        }
+    };
+
+    if (sections[section]) {
+        title.textContent = sections[section].title;
+        content.textContent = sections[section].content;
+    }
+}
+
+function showHome() {
+    document.getElementById("navScreen").style.display = "none";
+    document.getElementById("radioScreen").style.display = "block";
+}
 </script>
 </body>
 </html>
