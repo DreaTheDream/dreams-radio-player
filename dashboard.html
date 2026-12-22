@@ -94,11 +94,11 @@ footer {
 </header>
 
 <nav>
-    <button onclick="showPage('radio')">RADIO</button>
-    <button onclick="showPage('events')">EVENTS</button>
-    <button onclick="showPage('djs')">DJ DIRECTORY</button>
-    <button onclick="showPage('teleport')">TELEPORT</button>
-    <button onclick="showPage('information')">INFORMATION</button>
+    <button type="button" data-page="radio">RADIO</button>
+    <button type="button" data-page="events">EVENTS</button>
+    <button type="button" data-page="djs">DJ DIRECTORY</button>
+    <button type="button" data-page="teleport">TELEPORT</button>
+    <button type="button" data-page="information">INFORMATION</button>
 </nav>
 
 <main>
@@ -219,7 +219,11 @@ if (page === "radio") {
     content.textContent = pages[page].content;
 }
 }
-
+document.querySelectorAll("nav button").forEach(button => {
+    button.addEventListener("click", function() {
+        showPage(this.dataset.page);
+    });
+});
 showPage("radio");
 </script>
 
