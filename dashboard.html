@@ -146,30 +146,31 @@ function showPage(page) {
 
     const content = document.getElementById("pageContent");
 
-    if (page === "radio") {
-        content.innerHTML = `
-            <div style="
-                width: 325px;
-                height: 500px;
-                overflow: hidden;
-                margin: auto;
-            ">
-                <iframe
-                    src="https://dreathedream.github.io/dreams-radio-player/?client=61bc7470-1509-878d-bf4a-42e03609395b&v=13"
-                    style="
-                        width: 650px;
-                        height: 1000px;
-                        border: none;
-                        transform: scale(0.50);
-                        transform-origin: top left;
-                    "
-                    allow="autoplay">
-                </iframe>
-            </div>
-        `;
-    } else {
-        content.textContent = pages[page].content;
-    }
+if (page === "radio") {
+    content.innerHTML = `
+        <div style="
+            width: 100%;
+            max-width: 650px;
+            min-height: 800px;
+            margin: 0 auto;
+            overflow: visible;
+        ">
+            <iframe
+                src="https://dreathedream.github.io/dreams-radio-player/?client=61bc7470-1509-878d-bf4a-42e03609395b&v=13"
+                style="
+                    display: block;
+                    width: 100%;
+                    height: 800px;
+                    border: none;
+                    margin: 0 auto;
+                "
+                allow="autoplay">
+            </iframe>
+        </div>
+    `;
+} else {
+    content.textContent = pages[page].content;
+}
 }
 
 showPage("radio");
