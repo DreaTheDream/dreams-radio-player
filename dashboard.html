@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.R.E.A.M.S. On The Go</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #292044, #08080d 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 18px 10px;
+    border-bottom: 1px solid #b99548;
+}
+
+header h1 {
+    color: #e5c16a;
+    font-size: 23px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #b9a5dc;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    padding: 12px;
+}
+
+nav button {
+    background: linear-gradient(145deg, #17131f, #302044);
+    color: #e9cb7d;
+    border: 1px solid #b99548;
+    border-radius: 10px;
+    padding: 13px 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav button:active {
+    background: #61458a;
+}
+
+main {
+    margin: 10px;
+    padding: 20px 12px;
+    min-height: 250px;
+    background: rgba(20, 17, 29, .95);
+    border: 1px solid #b99548;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #e5c16a;
+}
+
+.content {
+    color: #d6d0df;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    padding: 12px;
+    color: #9d87bd;
+    font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>D.R.E.A.M.S. ENTERTAINMENT</h1>
+    <p>ON THE GO</p>
+</header>
+
+<nav>
+    <button onclick="showPage('radio')">RADIO</button>
+    <button onclick="showPage('events')">EVENTS</button>
+    <button onclick="showPage('djs')">DJ DIRECTORY</button>
+    <button onclick="showPage('teleport')">TELEPORT</button>
+    <button onclick="showPage('information')">INFORMATION</button>
+</nav>
+
+<main>
+    <h2 id="pageTitle">WELCOME TO D.R.E.A.M.S.</h2>
+    <div class="content" id="pageContent">
+        Your entertainment experience starts here.
+    </div>
+</main>
+
+<footer>
+    D.R.E.A.M.S. – DA REALEST EARN AND MOVE SILENT
+</footer>
+
+<script>
+function showPage(page) {
+
+    const pages = {
+        radio: {
+            title: "LIVE RADIO",
+            content: "Welcome to D.R.E.A.M.S. Radio!"
+        },
+        events: {
+            title: "UPCOMING EVENTS",
+            content: "Stay connected with upcoming D.R.E.A.M.S. events."
+        },
+        djs: {
+            title: "DJ DIRECTORY",
+            content: "Meet the DJs of D.R.E.A.M.S. Entertainment."
+        },
+        teleport: {
+            title: "TELEPORT",
+            content: "Choose your D.R.E.A.M.S. destination."
+        },
+        information: {
+            title: "INFORMATION",
+            content: "Welcome to the D.R.E.A.M.S. Entertainment experience."
+        }
+    };
+
+    document.getElementById("pageTitle").textContent =
+        pages[page].title;
+
+    document.getElementById("pageContent").textContent =
+        pages[page].content;
+}
+
+showPage("radio");
+</script>
+
+</body>
+</html>
