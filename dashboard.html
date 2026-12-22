@@ -168,8 +168,56 @@ if (page === "radio") {
             </iframe>
         </div>
     `;
+} else if (page === "events") {
+    content.innerHTML = `
+        <div style="
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 15px;
+            border: 2px solid #b99548;
+            border-radius: 12px;
+            background: #100c18;
+        ">
+            <h3 style="color: #e5c16a;">
+                NEW YEAR'S EVE SPONSOR SHOWCASE
+            </h3>
+
+            <img
+                src="nye-sponsor-flyer.webp"
+                alt="D.R.E.A.M.S. New Year's Eve Sponsor Flyer"
+                style="
+                    width: 100%;
+                    height: auto;
+                    border-radius: 8px;
+                    display: block;
+                "
+            >
+
+            <p style="color: #d6d0df;">
+                TEST EVENT – Valhalla Gardens
+            </p>
+
+            <a
+                href="https://maps.secondlife.com/secondlife/Valhalla%20Gardens/61/57/21"
+                target="_blank"
+                style="
+                    display: block;
+                    background: linear-gradient(145deg, #b99548, #e5c16a);
+                    color: #100c18;
+                    padding: 14px;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    font-weight: bold;
+                    margin-top: 15px;
+                "
+            >
+                TELEPORT TO EVENT
+            </a>
+        </div>
+    `;
 } else {
     content.textContent = pages[page].content;
+}
 }
 }
 
